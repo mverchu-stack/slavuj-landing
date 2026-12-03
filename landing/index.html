@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slavuj — Tu agenda por chat. Decilo y Slavuj se acuerda.</title>
+<meta name="description" content="Slavuj es un asistente personal que vive en WhatsApp, Viber y Telegram. Le hablás por audio o texto, anota tu agenda, te avisa si algo se pisa y te lo recuerda a tiempo. Sin app, sin registro, sin tarjeta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-2: #f9fafb;
+  --bg-tint: #e2eefb;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-soft: #6b7280;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --purple: #a855f7;
+  --pink: #e879b0;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --black: #000000;
+  --border: #ebebeb;
+  --border-strong: #d1d5db;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+  --max: 1200px;
+  --gutter: 24px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { font-family: 'Geist', sans-serif; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+h1 { font-size: clamp(2.6rem, 5.5vw + 1rem, 4.6rem); }
+h2 { font-size: clamp(2rem, 3.5vw + 1rem, 3.2rem); }
+h3 { font-size: clamp(1.3rem, 1.6vw + 0.9rem, 1.7rem); }
+p { margin: 0 0 1rem; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--black); color: #fff; padding: 8px 12px; border-radius: var(--radius-sm); z-index: 1000; }
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--black); display: grid; place-items: center; color: #fff; font-size: 0.95rem; font-weight: 800; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; }
+.nav-links a:hover { color: var(--text); text-decoration: none; }
+.nav-links .nav-cta { background: var(--black); color: #fff; padding: 8px 14px; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; }
+.nav-links .nav-cta:hover { background: #1a1a1a; color: #fff; text-decoration: none; }
+.nav-toggle { display: none; background: none; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px; cursor: pointer; font-size: 1rem; }
+.nav-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Hero */
+.hero { padding: 80px 0 64px; background: var(--bg); position: relative; background-image: url('images/hero-desktop.png'); background-size: cover; background-position: center right; }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0.1) 100%); z-index: 0; }
+.hero .container { position: relative; z-index: 1; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.hero h1 { margin-bottom: 16px; }
+.hero-lead { font-size: 1.15rem; color: var(--text-muted); max-width: 56ch; margin-bottom: 28px; line-height: 1.55; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; text-decoration: none; }
+.btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.btn-primary { background: var(--black); color: #fff; }
+.btn-primary:hover { background: #1a1a1a; transform: translateY(-1px); color: #fff; text-decoration: none; }
+.btn-ghost { background: #fff; color: var(--text); border-color: var(--border-strong); }
+.btn-ghost:hover { background: var(--bg-2); text-decoration: none; }
+.hero-trust { font-size: 0.9rem; color: var(--text-soft); }
+.hero-trust strong { color: var(--text-muted); font-weight: 600; }
+.hero-media { position: relative; }
+.phone-frame {
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: 36px;
+  padding: 12px; box-shadow: var(--shadow-lg); max-width: 340px; margin: 0 auto;
+  aspect-ratio: 9/18.5;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.phone-placeholder { text-align: center; color: var(--text-soft); font-size: 0.88rem; padding: 20px; }
+.phone-placeholder strong { display: block; color: var(--text-muted); margin-bottom: 6px; font-size: 0.95rem; }
+
+/* Channels strip */
+.channels { padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg); }
+.channels-inner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.channels-label { font-size: 0.88rem; color: var(--text-soft); font-weight: 500; }
+.channel-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-2); border: 1px solid var(--border); padding: 7px 13px; border-radius: var(--radius-pill); font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+.channel-dot { width: 9px; height: 9px; border-radius: 50%; }
+.channel-dot.wa { background: #25D366; }
+.channel-dot.vb { background: #7360F2; }
+.channel-dot.tg { background: #2AABEE; }
+
+/* Section base */
+section { padding: 96px 0; }
+section.alt { background: var(--bg-2); }
+.section-head { max-width: 64ch; margin-bottom: 56px; }
+.section-head .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+.section-head p { color: var(--text-muted); font-size: 1.08rem; line-height: 1.6; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.step { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 18px; }
+.step-num { font-size: 0.85rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; letter-spacing: 0.04em; }
+.step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+.step p { font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+/* Feature rows */
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 80px; }
+.feature:last-child { margin-bottom: 0; }
+.feature.reverse { direction: rtl; }
+.feature.reverse > * { direction: ltr; }
+.feature-text h2 { margin-bottom: 14px; letter-spacing: -0.02em; }
+.feature-text p { color: var(--text-muted); font-size: 1.08rem; line-height: 1.6; }
+.feature-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.feature-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.98rem; color: var(--text-muted); }
+.feature-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-top: 9px; flex-shrink: 0; }
+.feature-media {
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-xl);
+  aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);
+  color: var(--text-soft); font-size: 0.88rem; text-align: center; padding: 24px;
+  overflow: hidden;
+}
+.feature-media strong { display: block; color: var(--text-muted); margin-bottom: 4px; font-size: 0.95rem; }
+
+/* Nests cards */
+.nests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.nest-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 22px; transition: border-color .15s ease, box-shadow .15s ease; }
+.nest-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.nest-card h3 { margin-bottom: 8px; font-size: 1.25rem; }
+.nest-card p { color: var(--text-muted); font-size: 0.95rem; margin: 0; line-height: 1.5; }
+.nest-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+
+/* Reviews */
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.review { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px; }
+.review p { font-size: 0.95rem; color: var(--text); margin-bottom: 16px; line-height: 1.55; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-tint); display: grid; place-items: center; font-weight: 700; color: var(--primary-dark); font-size: 0.85rem; flex-shrink: 0; }
+.review-meta strong { display: block; font-size: 0.9rem; font-weight: 600; }
+.review-meta span { font-size: 0.8rem; color: var(--text-soft); }
+
+/* FAQ */
+.faq { max-width: 720px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q { width: 100%; text-align: left; background: none; border: none; padding: 18px 0; font-size: 1.02rem; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Geist', sans-serif; letter-spacing: -0.01em; }
+.faq-q:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.faq-q .plus { font-size: 1.3rem; color: var(--text-soft); transition: transform .2s ease; flex-shrink: 0; font-weight: 400; }
+.faq-item.open .plus { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .25s ease; color: var(--text-muted); }
+.faq-item.open .faq-a { max-height: 400px; padding-bottom: 18px; }
+
+/* Final CTA */
+.final-cta { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 64px 40px; text-align: center; }
+.final-cta h2 { margin-bottom: 12px; }
+.final-cta p { color: var(--text-muted); max-width: 52ch; margin: 0 auto 24px; font-size: 1.08rem; }
+.final-cta .btn-ghost { background: #fff; }
+
+/* Footer */
+.footer { padding: 48px 0 24px; border-top: 1px solid var(--border); background: var(--bg); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+.footer h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 12px; }
+.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.footer a { color: var(--text-muted); font-size: 0.9rem; }
+.footer a:hover { color: var(--text); }
+.footer-brand p { color: var(--text-muted); font-size: 0.92rem; max-width: 34ch; margin-top: 8px; }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: var(--text-soft); }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero { background-image: url('images/hero-tablet.png'); }
+  .hero::before { background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.3) 100%); }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .feature { grid-template-columns: 1fr; gap: 28px; }
+  .feature.reverse { direction: ltr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .nests { grid-template-columns: 1fr; }
+  .reviews { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 16px var(--gutter); gap: 12px; box-shadow: var(--shadow-md); }
+}
+@media (max-width: 640px) {
+  .hero { background-image: url('images/hero-mobile.png'); background-position: center top; }
+  .steps { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 64px 0; }
+  .hero { padding: 48px 0 40px; }
+  .final-cta { padding: 40px 22px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .btn { justify-content: center; }
+}
+@media (max-width: 420px) {
+  body { font-size: 15px; }
+  h1 { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<nav class="nav" aria-label="Principal">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Slavuj</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="#como">Cómo funciona</a>
+      <a href="#nidos">Nidos</a>
+      <a href="#planes">Planes</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="nav-cta" href="https://wa.me/?text=Hola%20Slavuj" rel="noopener">Empezar gratis</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>Tu agenda por chat.<br>Decilo y Slavuj se acuerda.</h1>
+        <p class="hero-lead">No descargás nada. Agendás a Slavuj en WhatsApp, Viber o Telegram y le hablás como a un amigo: por audio o texto. Anota lo que tenés, te avisa si algo se pisa y te lo recuerda justo a tiempo.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/?text=Hola%20Slavuj%2C%20quiero%20empezar" rel="noopener">Empezar gratis</a>
+          <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
+        </div>
+        <p class="hero-trust"><strong>Sin app, sin registro, sin tarjeta.</strong> Funciona donde ya estás.</p>
+      </div>
+      <div class="hero-media">
+        <div class="phone-frame">
+          <img src="images/chat.png" alt="Captura de chat con Slavuj: audio transcrito y lista anotada" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 24px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Channels -->
+  <div class="channels">
+    <div class="container channels-inner">
+      <span class="channels-label">Funciona en</span>
+      <span class="channel-pill"><span class="channel-dot wa" aria-hidden="true"></span>WhatsApp</span>
+      <span class="channel-pill"><span class="channel-dot vb" aria-hidden="true"></span>Viber</span>
+      <span class="channel-pill"><span class="channel-dot tg" aria-hidden="true"></span>Telegram</span>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <section id="como">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Cómo funciona</p>
+        <h2>Le hablás como a una persona.</h2>
+        <p>No hay que aprender nada. Si sabés mandar un audio, ya sabés usar Slavuj.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h4>Decilo</h4>
+          <p>Un turno, una tarea, un cumple. Por audio, texto, foto o PDF, en el orden que se te ocurra.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h4>Slavuj lo entiende</h4>
+          <p>Separa eventos, tareas y recordatorios. Si dos cosas se pisan, te lo dice antes de que sea un problema.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h4>Te confirma</h4>
+          <p>Te responde en una línea lo que entendió. Si algo choca, te propone moverlo.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h4>Te avisa</h4>
+          <p>Buen día a las 8 con lo de hoy, y un aviso una hora antes de cada cosa.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <h4>Lo compartís</h4>
+          <p>En un nido, lo que alguien carga le llega a todos. Lo personal sigue siendo tuyo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="alt" id="planes">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Funciones</p>
+        <h2>Todo lo que necesitás para no olvidarte de nada.</h2>
+        <p>Slavuj se encarga de acordarse. Vos te encargás de vivir.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Decilo por audio. Slavuj lo ordena.</h2>
+          <p>Un audio caminando, un mensaje, la foto de una invitación o un mail reenviado. Slavuj lo escucha, separa cada cosa, la anota y te avisa a tiempo.</p>
+          <ul class="feature-list">
+            <li>Transcripción en segundos, con tu forma de hablar</li>
+            <li>Eventos, tareas, recordatorios y listas en un solo mensaje</li>
+            <li>Captura de turno, invitación o circular del colegio por foto</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="images/chat.png" alt="Captura de chat: audio transcrito y lista anotada por Slavuj" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+        </div>
+      </div>
+
+      <div class="feature reverse">
+        <div class="feature-text">
+          <h2>Te avisa si algo se pisa.</h2>
+          <p>Antes de anotar, Slavuj revisa tu agenda. Si dos cosas chocan, te lo dice y te propone mover una.</p>
+          <ul class="feature-list">
+            <li>Detección de choques en tiempo real</li>
+            <li>Sugerencia de nuevo horario con un toque</li>
+            <li>Aviso una hora antes de cada cosa, con botones "Listo" y "En 15 min"</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="images/reminder.png" alt="Captura de chat: aviso de choque de agenda" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Rutinas y remedios. Sin olvidos.</h2>
+          <p>La pastilla de la noche, los análisis en ayunas, las vacunas de los chicos. Slavuj te avisa y te pide confirmación.</p>
+          <ul class="feature-list">
+            <li>Recordatorios recurrentes diarios o semanales</li>
+            <li>Confirmación con un toque: "Listo" o "En 15 min"</li>
+            <li>Recordatorio anticipado para preparar lo necesario</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="images/assistant.png" alt="Captura de chat: recordatorio de rutina y medicación" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Tu calendario, conectado.</h2>
+          <p>Google Calendar, Outlook o Apple Calendar. Lo que cargás en Slavuj aparece en tu calendario, y lo que ya tenés agendado aparece en Slavuj. Sin copiar ni pegar, sin duplicar eventos.</p>
+          <ul class="feature-list">
+            <li>Sincronización bidireccional con Google Calendar, y pronto Outlook y Apple</li>
+            <li>Los eventos que creás desde el chat se agregan a tu calendario automáticamente</li>
+            <li>Lo que ya tenés agendado se importa para detectar choques antes de anotar</li>
+            <li>Una sola vista para toda tu semana: en el chat o en el panel web</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="images/panel.png" alt="Panel Mi semana: agenda conectada con tu calendario" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nests -->
+  <section id="nidos">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Nidos</p>
+        <h2>Tu agenda, compartida con los tuyos.</h2>
+        <p>Un nido es una agenda en común con tu pareja, tu familia o tus amigos. Cada uno sigue en su chat con Slavuj, y lo que alguien carga le llega a todos.</p>
+      </div>
+      <div class="nests">
+        <div class="nest-card">
+          <span class="nest-tag">Familia</span>
+          <h3>El acto, el pediatra, quién busca a los chicos.</h3>
+          <p>Si algo se pisa, Slavuj le avisa a quien le toca.</p>
+        </div>
+        <div class="nest-card">
+          <span class="nest-tag">Pareja</span>
+          <h3>Uno lo dice, los dos se enteran.</h3>
+          <p>La cena del sábado, el service del auto, las vacaciones.</p>
+        </div>
+        <div class="nest-card">
+          <span class="nest-tag">Amigos</span>
+          <h3>El asado sin 400 mensajes.</h3>
+          <p>Quién trae qué, el regalo compartido, el partido del jueves.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.12);">
+        <img src="images/family.png" alt="Familia conectada por el calendario compartido" loading="lazy" style="width:100%; height:auto; display:block;">
+      </div>
+
+      <div class="feature" style="margin-top: 72px;">
+        <div class="feature-text">
+          <h2>Lo tuyo y lo de tus nidos, en un solo lugar.</h2>
+          <p>Preguntale qué tenés y te contesta con todo junto, cada cosa con su nido. A las 8 te llega el buen día con lo de hoy, y antes de cada cosa, el aviso.</p>
+          <ul class="feature-list">
+            <li>Panel web "Mi semana" con vista día, semana y mes</li>
+            <li>Filtros por nido: todo, solo mío, familia, amigos</li>
+            <li>Listas compartidas: súper, regalos, pendientes</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="images/panel.png" alt="Panel Mi semana: agenda semanal, pendientes y nidos" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Lo que dicen</p>
+        <h2>Esto dicen de Slavuj.</h2>
+        <p>Respuestas reales de gente que empezó a usarlo.</p>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <p>"Es ideal para personas que tienen muchas cosas en la cabeza. Que llegue un mensaje para recordar algo es un gran alivio."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true"><img src="images/avatar.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div class="review-meta">
+              <strong>Usuario de Tero</strong>
+              <span>Reseña pública en X</span>
+            </div>
+          </div>
+        </div>
+        <div class="review">
+          <p>"Las señoras que supimos tener una memoria gloriosa pero los +45 nos tienen pal cachetazo te estamos muy agradecidas."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true"><img src="images/avatar.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div class="review-meta">
+              <strong>Usuario de Tero</strong>
+              <span>Reseña pública en X</span>
+            </div>
+          </div>
+        </div>
+        <div class="review">
+          <p>"Que maravilla esto. No lo conocía."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true"><img src="images/avatar.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div class="review-meta">
+              <strong>Usuario de Tero</strong>
+              <span>Reseña pública en X</span>
+            </div>
+          </div>
+        </div>
+        <div class="review">
+          <p>"Hasta ahora, un caño."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true"><img src="images/avatar.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div class="review-meta">
+              <strong>Usuario de Tero</strong>
+              <span>Reseña pública en X</span>
+            </div>
+          </div>
+        </div>
+        <div class="review">
+          <p>"Ya lo estoy probando, me copa."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true"><img src="images/avatar.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div class="review-meta">
+              <strong>Usuario de Tero</strong>
+              <span>Reseña pública en X</span>
+            </div>
+          </div>
+        </div>
+        <div class="review">
+          <p>"Celebro estas apps, facilitan la vida."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true"><img src="images/avatar.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+            <div class="review-meta">
+              <strong>Usuario de Tero</strong>
+              <span>Reseña pública en X</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="preguntas">
+    <div class="container">
+      <div class="section-head" style="text-align:center; margin: 0 auto 40px;">
+        <p class="kicker">Preguntas</p>
+        <h2>Buenas preguntas.</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Qué es Slavuj?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Slavuj es un asistente personal que funciona dentro de WhatsApp, Viber y Telegram. Le mandás mensajes de texto, audios, fotos o PDFs y Slavuj anota eventos, tareas, recordatorios, listas y datos que le pidas recordar. Te avisa si algo se superpone y te manda recordatorios y resúmenes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Tengo que descargar una app?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>No. Slavuj es un contacto más en tu chat. No bajás nada ni creás una cuenta: le escribís y listo. Si querés, podés instalar un acceso directo en tu celular para recibir notificaciones, pero no es obligatorio.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Funciona en WhatsApp, Viber y Telegram?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Sí. Slavuj está disponible en los tres canales. Usás el que ya tenés instalado. En los Balcanes, Viber es el canal principal; en el resto de Europa, WhatsApp.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Slavuj da consejos médicos?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>No. Slavuj no es un servicio médico ni de emergencias. Podés pedirle que te recuerde un remedio o un turno, pero ese aviso es una ayuda y no reemplaza las indicaciones de un profesional de la salud. Ante una emergencia, llamá al 112.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Es gratis?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Sí, hay un plan gratis que no vence. En el plan pago, Slavuj+, recibís todo por el chat que elijas, con avisos y rutinas sin tope. Podés cancelar cuando quieras.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Puedo compartir mi agenda con mi familia?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Sí. Con los nidos podés compartir agenda con tu pareja, tu familia o tus amigos. Lo que alguien carga en el nido le llega a todos. Lo que no ponés en un nido sigue siendo solo tuyo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿Cómo borro mis datos?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Escribile a Slavuj "borrá mi cuenta". Te explica qué se borra y te pide que lo confirmes. Una vez confirmado, se borra todo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">¿En qué idiomas funciona?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Slavuj funciona en español, inglés, serbio, búlgaro y griego, entre otros. El tono es cercano y natural, como hablar con un amigo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section style="position: relative; background-image: url('images/cta-bg.png'); background-size: cover; background-position: center; padding: 96px 24px; text-align: center;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.3) 100%);"></div>
+    <div style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto;">
+      <img src="images/mascot.png" alt="Mascota Slavuj" loading="lazy" style="width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover;">
+      <h2 style="margin-bottom: 12px;">Sacátelo de la cabeza.</h2>
+      <p style="color: var(--text-muted); max-width: 52ch; margin: 0 auto 24px; font-size: 1.08rem;">Mandale "hola" a Slavuj y contale lo primero que no te querés olvidar.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a class="btn btn-primary" href="https://wa.me/?text=Hola%20Slavuj%2C%20quiero%20empezar" rel="noopener">Empezar en WhatsApp</a>
+        <a class="btn btn-ghost" href="https://t.me/" rel="noopener">Probar en Telegram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span>Slavuj</span></a>
+        <p>Tu agenda por chat. Le hablás, ordena tu semana y te avisa a tiempo.</p>
+      </div>
+      <div>
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="#como">Cómo funciona</a></li>
+          <li><a href="#nidos">Nidos</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="/panel/">Mi semana</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Confianza</h4>
+        <ul>
+          <li><a href="/terminos/">Términos y condiciones</a></li>
+          <li><a href="/privacidad/">Política de privacidad</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/?text=Hola%20Slavuj" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:hola@slavuj.app">hola@slavuj.app</a></li>
+          <li><a href="/reportar/">Reportar un error</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Slavuj. Hecho con cuidado.</span>
+      <span>Slavuj no está afiliado a WhatsApp, Viber ni Telegram.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const toggle = document.querySelector('.nav-toggle');
+const links = document.getElementById('nav-links');
+if (toggle && links) {
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+}
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
