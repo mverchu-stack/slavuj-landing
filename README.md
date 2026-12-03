@@ -23,6 +23,10 @@ resources/           Original generated images
 
 The product package lives in [docs/](docs/README.md): problem and users, user journeys, wireframes, MVP and prioritization, and the delivery acceptance process.
 
+## UX audits
+
+Two pre-launch audits live in [audits/](audits/README.md): the live landing page, with a curated report at [audits/2026-12-03-landing/report.html](audits/2026-12-03-landing/report.html), and the first-run chat flow. Ten findings each, ordered by what blocks the first signup.
+
 ## Run locally
 
 Open `landing/index.html` in a browser, or serve the folder:
