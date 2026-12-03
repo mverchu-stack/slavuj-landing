@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slavuj · Low-fidelity wireframes</title>
+<style>
+  :root {
+    --ink: #111111;
+    --mid: #5f5f5f;
+    --soft: #8a8a8a;
+    --line: #d6d6d6;
+    --fill: #f1f1f1;
+    --fill-2: #e4e4e4;
+    --paper: #fbfbfb;
+    --white: #ffffff;
+    --max: 1380px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 40px 24px 96px; }
+  header.doc { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 32px; }
+  .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 0 0 8px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.02em; }
+  .lede { max-width: 68ch; color: var(--mid); margin: 0 0 18px; font-size: 15px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 12px; color: var(--soft); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  section { margin: 0 0 48px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 16px; color: var(--soft); font-weight: 600; }
+
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .principle { background: var(--white); border: 1px solid var(--line); padding: 16px 18px; }
+  .principle b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .principle span { font-size: 13px; color: var(--mid); }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .chip { border: 1px solid var(--ink); padding: 7px 12px; font-size: 12px; font-weight: 600; background: var(--white); }
+  .chip.dim { border-color: var(--line); color: var(--soft); font-weight: 500; }
+  .arrow { color: var(--soft); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 40px 32px; align-items: start; }
+  .screen { break-inside: avoid; }
+  .screen-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .num { font-size: 11px; font-weight: 700; border: 1px solid var(--ink); padding: 2px 7px; letter-spacing: .06em; }
+  .screen-head h3 { font-size: 15px; margin: 0; }
+
+  /* phone */
+  .phone {
+    width: 100%; max-width: 330px; margin: 0 auto;
+    background: var(--white); border: 2px solid var(--ink); border-radius: 26px;
+    overflow: hidden; display: flex; flex-direction: column; min-height: 560px;
+    box-shadow: 6px 6px 0 var(--fill-2);
+  }
+  .statusbar { display: flex; justify-content: space-between; font-size: 10px; color: var(--soft); padding: 8px 14px 4px; }
+  .chathead { display: flex; align-items: center; gap: 9px; padding: 8px 14px 12px; border-bottom: 1px solid var(--line); }
+  .chathead .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--fill-2); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .chathead strong { font-size: 13px; display: block; line-height: 1.2; }
+  .chathead small { font-size: 10px; color: var(--soft); }
+  .chat { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--paper); }
+  .day { align-self: center; font-size: 9px; color: var(--soft); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2px; }
+  .b { max-width: 86%; font-size: 12px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--white); }
+  .b.in { align-self: flex-start; border-bottom-left-radius: 3px; }
+  .b.out { align-self: flex-end; background: var(--fill); border-bottom-right-radius: 3px; }
+  .b b { font-weight: 600; }
+  .b .small { display: block; font-size: 10px; color: var(--soft); margin-top: 4px; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; align-self: flex-start; max-width: 92%; }
+  .quick span { border: 1px solid var(--ink); font-size: 11px; padding: 5px 9px; border-radius: 999px; background: var(--white); }
+  .quick span.ghost { border-color: var(--line); color: var(--mid); }
+  .voice { display: flex; align-items: center; gap: 6px; }
+  .wave { display: flex; align-items: center; gap: 2px; height: 16px; }
+  .wave i { display: block; width: 2px; background: var(--mid); }
+  .inputbar { border-top: 1px solid var(--line); padding: 9px 12px; display: flex; align-items: center; gap: 8px; background: var(--white); }
+  .inputbar .field { flex: 1; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; font-size: 11px; color: var(--soft); }
+  .inputbar .mic { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-size: 11px; }
+
+  /* browser frame */
+  .browser { border: 2px solid var(--ink); background: var(--white); box-shadow: 6px 6px 0 var(--fill-2); }
+  .browser .bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--fill); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); }
+  .browser .url { flex: 1; font-size: 10px; color: var(--mid); background: var(--white); border: 1px solid var(--line); padding: 3px 8px; margin-left: 6px; }
+  .app { padding: 14px; }
+  .app-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .app-top strong { font-size: 13px; }
+  .app-top .week { font-size: 10px; color: var(--mid); border: 1px solid var(--line); padding: 3px 8px; }
+  .weekgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .daycol { border: 1px solid var(--line); min-height: 150px; padding: 4px; background: var(--paper); }
+  .daycol b { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); display: block; margin-bottom: 4px; }
+  .ev { font-size: 8px; line-height: 1.3; border: 1px solid var(--mid); background: var(--white); padding: 3px; margin-bottom: 3px; }
+  .ev.filled { background: var(--fill-2); }
+  .rail { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rail b { font-size: 10px; display: block; margin-bottom: 5px; }
+  .rail li { font-size: 10px; color: var(--mid); margin-bottom: 3px; }
+  .rail ul { margin: 0; padding-left: 14px; }
+
+  .notes { margin-top: 16px; }
+  .notes p { font-size: 13px; color: var(--mid); margin: 0 0 10px; }
+  .notes h4 { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); margin: 14px 0 6px; }
+  .notes ol, .notes ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--mid); }
+  .notes li { margin-bottom: 4px; }
+  .notes code { font-size: 11px; background: var(--fill); padding: 1px 4px; }
+
+  .todo { background: var(--white); border: 1px solid var(--line); padding: 20px 22px; }
+  .todo ul { margin: 0; padding-left: 18px; columns: 2; column-gap: 32px; font-size: 13px; color: var(--mid); }
+  .todo li { margin-bottom: 6px; break-inside: avoid; }
+
+  footer.doc { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; color: var(--soft); }
+
+  @media print {
+    body { background: #fff; }
+    .wrap { padding: 0; max-width: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .phone, .browser { box-shadow: none; }
+    .screen { page-break-inside: avoid; }
+    .todo ul { columns: 2; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 24px 16px 64px; }
+    h1 { font-size: 26px; }
+    .grid { grid-template-columns: 1fr; gap: 36px; }
+    .todo ul { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="eyebrow">Slavuj · UX deliverable</p>
+  <h1>Low-fidelity wireframes</h1>
+  <p class="lede">Eight screens that cover the MVP journeys. Grayscale on purpose: this document settles structure, hierarchy and wording, not visual design. Every screen maps to a journey in 02 and to acceptance criteria in 05.</p>
+  <div class="meta">
+    <span><b>Version</b> 1.0</span>
+    <span><b>Date</b> December 2026</span>
+    <span><b>Scope</b> MVP v0 and v1</span>
+    <span><b>Copy language</b> English (Serbian and Bulgarian at launch)</span>
+  </div>
+</header>
+
+<section>
+  <h2>Interaction principles</h2>
+  <div class="principles">
+    <div class="principle"><b>One line of confirmation</b><span>Slavuj always repeats what it understood: title, date, time. Never a form.</span></div>
+    <div class="principle"><b>Three actions maximum</b><span>Every decision fits in three buttons. If it needs four, the flow is wrong.</span></div>
+    <div class="principle"><b>No menus, no commands</b><span>Plain language in, plain language out. Commands exist for power users only.</span></div>
+    <div class="principle"><b>Never trap the user</b><span>Every reminder can be postponed, moved or cancelled from the message itself.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Flow</h2>
+  <div class="flow">
+    <span class="chip">First contact</span><span class="arrow">→</span>
+    <span class="chip">Capture</span><span class="arrow">→</span>
+    <span class="chip">Confirmation</span><span class="arrow">→</span>
+    <span class="chip">Clash or save</span><span class="arrow">→</span>
+    <span class="chip">Reminder</span><span class="arrow">→</span>
+    <span class="chip">Daily brief</span><span class="arrow">→</span>
+    <span class="chip">Nest</span><span class="arrow">→</span>
+    <span class="chip dim">Upgrade</span>
+  </div>
+</section>
+
+<div class="grid">
+
+  <!-- S1 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S1</span><h3>First contact</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="day">Today</div>
+        <div class="b in">Hi, I'm Slavuj. I help you not forget things.<span class="small">Send me a voice note or type. I'm an AI assistant, not a person.</span></div>
+        <div class="b in">Try it: <b>"dentist tomorrow at 9"</b></div>
+        <div class="quick"><span>Create my first reminder</span><span class="ghost">How it works</span></div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>Replaces a menu with a demonstration. The first message states what Slavuj is, that it is AI, and gives one copyable example.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Does the user send an example or ask a question first?</li>
+        <li>Is "AI assistant" understood without extra explanation?</li>
+        <li>Activation: first reminder within 90 seconds.</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S2 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S2</span><h3>Audio capture with two events</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="b out"><span class="voice"><span class="wave"><i style="height:6px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:5px"></i><i style="height:10px"></i></span> 0:07</span></div>
+        <div class="b in">I heard two things:<span class="small"><b>1.</b> Luka's dentist, Thursday 14:30<br><b>2.</b> Mum's medicine, Friday 10:00</span></div>
+        <div class="b in">Both saved. Want me to tell someone in the Family nest?</div>
+        <div class="quick"><span>Yes, tell Ana</span><span class="ghost">No</span><span class="ghost">Change one</span></div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>Two events in one audio, numbered and separated. Editing stays in language, never a form.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Comprehension: resolved in one exchange, target 80%.</li>
+        <li>Do users tap "Change one" or reply in text?</li>
+        <li>Is the "tell Ana" offer useful or noise?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S3 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S3</span><h3>Agenda clash</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="b out">Meeting with Marko Thursday at 14</div>
+        <div class="b in">Heads up: Thursday at 14:00 you already have <b>Luka's dentist</b>.</div>
+        <div class="b in">What do you prefer?</div>
+        <div class="quick"><span>Move it to 16:00</span><span>Keep both</span><span class="ghost">Other time</span></div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>The clash is named, not described by hour. Three options, one sentence, no calendar view.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Does the user understand which event is being moved?</li>
+        <li>Resolution in one exchange, target 90%.</li>
+        <li>What happens when both events belong to different nests?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S4 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S4</span><h3>Reminder at a bad moment</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="day">13:30</div>
+        <div class="b in">In 1 hour: <b>Luka's dentist</b>, Knez Mihailova 12.<span class="small">Bring the insurance card.</span></div>
+        <div class="quick"><span>Done</span><span>In 15 min</span><span class="ghost">Reschedule</span></div>
+        <div class="day">14:15</div>
+        <div class="b in">Still pending: dentist at 14:30.</div>
+        <div class="b out">On my way</div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>One retry maximum. After that, silence: a muted contact is a lost user.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>One-tap resolution, target 70%.</li>
+        <li>Does the retry feel helpful or intrusive?</li>
+        <li>Does "Done" remove the event from the brief?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S5 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S5</span><h3>Morning brief</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>8:00</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="day">Thursday, 4 December</div>
+        <div class="b in">Good morning. Today:<span class="small"><b>9:00</b> Team meeting<br><b>14:30</b> Luka's dentist<br><b>18:00</b> Luka's football<br><br>12°, rain in the afternoon. Take the umbrella.</span></div>
+        <div class="quick"><span>Show my week</span><span class="ghost">Add something</span></div>
+        <div class="b out">What do I need for the dentist?</div>
+        <div class="b in">The insurance card. It's in the note you saved on 12 November.</div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>The brief is the habit loop. It must be scannable in five seconds and end with an action, not a list.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Read rate at 4 of 7 days.</li>
+        <li>Do users reply to the brief or ignore it?</li>
+        <li>Is the weather line useful or clutter?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S6 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S6</span><h3>My week panel (web)</h3></div>
+    <div class="browser">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">slavuj.app/panel</span></div>
+      <div class="app">
+        <div class="app-top"><strong>My week</strong><span class="week">2 to 8 Dec</span></div>
+        <div class="weekgrid">
+          <div class="daycol"><b>Mon</b><div class="ev">9:00 Team meeting</div><div class="ev filled">18:00 Gym</div></div>
+          <div class="daycol"><b>Tue</b><div class="ev">18:00 Parent meeting</div></div>
+          <div class="daycol"><b>Wed</b><div class="ev filled">All day: Mum's labs</div></div>
+          <div class="daycol"><b>Thu</b><div class="ev">9:00 Team meeting</div><div class="ev">14:30 Dentist</div><div class="ev filled">18:00 Football</div></div>
+          <div class="daycol"><b>Fri</b><div class="ev">10:00 Medicine</div></div>
+          <div class="daycol"><b>Sat</b></div>
+          <div class="daycol"><b>Sun</b><div class="ev filled">18:00 Weekly summary</div></div>
+        </div>
+        <div class="rail">
+          <div><b>Pending</b><ul><li>Buy the gift</li><li>Renew insurance</li></ul></div>
+          <div><b>Nests</b><ul><li>Family · 3</li><li>Football · 12</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Read-only in v1. It exists to answer "what does Slavuj know?" without scrolling the chat.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Do users trust the panel more than the chat?</li>
+        <li>Is a weekly grid enough, or do they need month view?</li>
+        <li>Does opening the panel predict retention?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S7 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S7</span><h3>Nest invite</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="b out">Create a nest with Ana</div>
+        <div class="b in">Done. <b>Family</b> is ready.<span class="small">Ana doesn't need to install anything. She opens the link and she's in.</span></div>
+        <div class="b in">viber.me/slavuj/n/fam-8f2a</div>
+        <div class="quick"><span>Share link</span><span class="ghost">Add another person</span></div>
+        <div class="b in">Ana joined. She can see the shared events and add new ones.</div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>The invite removes the biggest objection ("does she have to install it?"). Roles stay invisible until there is a conflict.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Invite rate within 14 days, target 30%.</li>
+        <li>Does the invited person understand what they can see?</li>
+        <li>What happens when someone leaves the nest?</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- S8 -->
+  <article class="screen">
+    <div class="screen-head"><span class="num">S8</span><h3>Plans</h3></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="chathead"><div class="avatar">S</div><div><strong>Slavuj</strong><small>online</small></div></div>
+      <div class="chat">
+        <div class="b in">You've used your 3 free WhatsApp alerts this month.<span class="small">Your reminders still work on Telegram. Pro adds WhatsApp and unlimited alerts.</span></div>
+        <div class="b in"><b>Free</b> · 3 alerts, 2 people per nest<br><b>Pro €4.99</b> · unlimited, 1 nest<br><b>Family €9.99</b> · 5 people, unlimited nests</div>
+        <div class="quick"><span>See plans</span><span class="ghost">Stay on Free</span></div>
+        <div class="b in">Payments open in your browser. I never ask for card details here.</div>
+      </div>
+      <div class="inputbar"><div class="field">Message</div><div class="mic">●</div></div>
+    </div>
+    <div class="notes">
+      <p>The paywall explains what still works for free before asking for money. Payment happens outside the chat.</p>
+      <h4>What to test</h4>
+      <ol>
+        <li>Conversion from this message, target 3% to 5% monthly.</li>
+        <li>Does the "stay on free" option reduce churn or cannibalize?</li>
+        <li>Is €9.99 for Family understood as per family, not per person?</li>
+      </ol>
+    </div>
+  </article>
+
+</div>
+
+<section style="margin-top:48px">
+  <h2>Not designed yet (and should be before v1)</h2>
+  <div class="todo">
+    <ul>
+      <li>Settings: quiet hours, language, channel preference.</li>
+      <li>Error states: unintelligible audio, channel down, duplicate event.</li>
+      <li>Empty states: no events, no nests, first week.</li>
+      <li>Nest conflict: two people editing the same event.</li>
+      <li>Leaving a nest and transferring ownership.</li>
+      <li>Export flow and deletion confirmation.</li>
+      <li>Weekly summary message.</li>
+      <li>Onboarding for the invited person, who arrives with no context.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="doc">
+  <p>Companion documents: 01 problem and users · 02 user journeys · 04 MVP and prioritization · 05 accepting deliveries.</p>
+</footer>
+
+</div>
+</body>
+</html>

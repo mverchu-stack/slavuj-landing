@@ -19,6 +19,10 @@ resources/           Original generated images
 *.md                 Market research notes (ES/EN)
 ```
 
+## Product and UX
+
+The product package lives in [docs/](docs/README.md): problem and users, user journeys, wireframes, MVP and prioritization, and the delivery acceptance process.
+
 ## Run locally
 
 Open `landing/index.html` in a browser, or serve the folder:
