@@ -2,17 +2,17 @@
 
 Landing page for **Slavuj**, a chat-based personal agenda assistant for WhatsApp, Viber and Telegram: you say it, Slavuj remembers it.
 
-Two language versions, plain HTML with inline CSS and no build step:
+Two language versions, plain HTML with inline CSS and no build step. English is the default entry point.
 
-- `landing/index.html`: Spanish
-- `landing/index-en.html`: English
+- `landing/index.html`: English (default)
+- `landing/index-es.html`: Spanish
 
 ## Structure
 
 ```
 landing/
-  index.html         Spanish landing
-  index-en.html      English landing
+  index.html         English landing (default)
+  index-es.html      Spanish landing
   IMAGE_PROMPTS.md   Prompts used to generate the art
   images/            Hero, chat captures, mascot and section art
 resources/           Original generated images
@@ -29,4 +29,7 @@ cd landing && python -m http.server 8080
 
 ## Live
 
-Published with GitHub Pages.
+- English: https://mverchu-stack.github.io/slavuj-landing/
+- Spanish: https://mverchu-stack.github.io/slavuj-landing/index-es.html
+
+Deployed automatically with GitHub Pages on every push to `main`.
