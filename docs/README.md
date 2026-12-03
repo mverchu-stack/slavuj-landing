@@ -4,8 +4,8 @@ This folder answers the seven questions that turn the concept into something bui
 
 | # | Question | Document |
 |---|---|---|
-| 1 | What problem does each app solve? | [01-descubrimiento.md](01-descubrimiento.md) §2 |
-| 2 | Who are the users and the competitors? | [01-descubrimiento.md](01-descubrimiento.md) §4 to §9 |
+| 1 | What problem does each app solve? | [01-discovery.md](01-discovery.md) §2 |
+| 2 | Who are the users and the competitors? | [01-discovery.md](01-discovery.md) §4 to §9 |
 | 3 | What are the user journeys? | [02-user-journeys.md](02-user-journeys.md) |
 | 4 | What do the wireframes look like? | [03-wireframes.html](03-wireframes.html) |
 | 5 | What is the MVP? | [04-mvp-and-prioritization.md](04-mvp-and-prioritization.md) §1 to §5 |
