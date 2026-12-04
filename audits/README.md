@@ -7,6 +7,10 @@ Two audits of Slavuj, both dated 3 December 2026, before launch.
 | Landing page | The live page at [mverchu-stack.github.io/slavuj-landing](https://mverchu-stack.github.io/slavuj-landing/), English and Spanish, desktop and mobile | [report.html](2026-12-03-landing/report.html) for stakeholders, [findings.md](2026-12-03-landing/findings.md) for the full record |
 | First-run chat flow | Screens S1 to S8 in `docs/03-wireframes.html`, checked against the journeys and the MVP scope | [findings.md](2026-12-03-product-flows/findings.md) |
 
+## Status of the fixes
+
+The landing fixes from this audit shipped on 4 December 2026: waitlist calls to action, testimonials removed, dead footer links removed, channel and scope claims corrected, images compressed to WebP, and Open Graph and favicon added. The findings below describe the site as it was audited on 3 December 2026, not the current page.
+
 ## The short version
 
 The landing page looks finished and cannot take a signup. Every "Start for free" opens WhatsApp's share screen with no recipient, the testimonials claim users of a product that does not exist, and four footer links return 404. Behind those, "Plans" opens a features list, no price appears anywhere, and the page promises channels and panel features the MVP will not ship. The first mobile view downloads 4.1 MB.

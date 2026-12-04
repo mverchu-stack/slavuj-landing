@@ -3,8 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slavuj — Tu agenda por chat. Decilo y Slavuj se acuerda.</title>
-<meta name="description" content="Slavuj es un asistente personal que vive en WhatsApp, Viber y Telegram. Le hablás por audio o texto, anota tu agenda, te avisa si algo se pisa y te lo recuerda a tiempo. Sin app, sin registro, sin tarjeta.">
+<title>Slavuj: tu agenda por chat</title>
+<meta name="description" content="Slavuj es un asistente de agenda por chat. Mandale un audio o un mensaje, lo anota, te avisa si algo se pisa y te lo recuerda a tiempo. Beta cerrada primero en Telegram.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slavuj">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Slavuj: tu agenda por chat">
+<meta property="og:description" content="Mandale un audio o un mensaje. Slavuj lo anota y te lo recuerda a tiempo. Beta cerrada primero en Telegram.">
+<meta property="og:url" content="https://mverchu-stack.github.io/slavuj-landing/index-es.html">
+<meta property="og:image" content="https://mverchu-stack.github.io/slavuj-landing/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slavuj: tu agenda por chat">
+<meta name="twitter:description" content="Mandale un audio o un mensaje. Slavuj lo anota y te lo recuerda a tiempo. Beta cerrada primero en Telegram.">
+<meta name="twitter:image" content="https://mverchu-stack.github.io/slavuj-landing/images/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -80,11 +98,11 @@ img { max-width: 100%; height: auto; display: block; }
 .lang-switch:hover { border-color: var(--text); color: var(--text); text-decoration: none; }
 .nav-links .nav-cta { background: var(--black); color: #fff; padding: 8px 14px; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; }
 .nav-links .nav-cta:hover { background: #1a1a1a; color: #fff; text-decoration: none; }
-.nav-toggle { display: none; background: none; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px; cursor: pointer; font-size: 1rem; }
+.nav-toggle { display: none; background: none; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px; cursor: pointer; font-size: 1rem; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .nav-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 /* Hero */
-.hero { padding: 80px 0 64px; background: var(--bg); position: relative; background-image: url('images/hero-desktop.png'); background-size: cover; background-position: center right; }
+.hero { padding: 80px 0 64px; background: var(--bg); position: relative; background-image: url('images/hero-desktop.webp'); background-size: cover; background-position: center right; }
 .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0.1) 100%); z-index: 0; }
 .hero .container { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
@@ -196,6 +214,21 @@ section.alt { background: var(--bg-2); }
 .footer-bottom { border-top: 1px solid var(--border); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: var(--text-soft); }
 
 /* Reveal on scroll */
+.beta-note { background: var(--bg-2); border-bottom: 1px solid var(--border); padding: 16px 0; }
+.beta-note-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.beta-note p { margin: 0; max-width: 78ch; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; }
+.beta-note strong { color: var(--text); }
+.beta-note a { font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+
+.final-band { position: relative; padding: 96px 24px; text-align: center; overflow: hidden; background: var(--bg-2); }
+.final-band-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.final-band-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.42) 100%); }
+.final-band-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+.final-band-inner h2 { margin-bottom: 12px; }
+.final-band-inner > p { color: var(--text-muted); max-width: 52ch; margin: 0 auto 24px; font-size: 1.08rem; }
+.final-band-inner > p.beta-privacy { font-size: 0.82rem; color: var(--text-soft); margin: 14px 0 0; max-width: 60ch; }
+section[id], .beta-note[id] { scroll-margin-top: 84px; }
+
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -205,7 +238,7 @@ section.alt { background: var(--bg-2); }
 
 /* Responsive */
 @media (max-width: 960px) {
-  .hero { background-image: url('images/hero-tablet.png'); }
+  .hero { background-image: url('images/hero-tablet.webp'); }
   .hero::before { background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.3) 100%); }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
   .feature { grid-template-columns: 1fr; gap: 28px; }
@@ -219,12 +252,13 @@ section.alt { background: var(--bg-2); }
   .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 16px var(--gutter); gap: 12px; box-shadow: var(--shadow-md); }
 }
 @media (max-width: 640px) {
-  .hero { background-image: url('images/hero-mobile.png'); background-position: center top; }
+  .hero { background-image: url('images/hero-mobile.webp'); background-position: center top; }
   .steps { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   section { padding: 64px 0; }
   .hero { padding: 48px 0 40px; }
   .final-cta { padding: 40px 22px; }
+  .final-band { padding: 64px 22px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .btn { justify-content: center; }
 }
@@ -246,11 +280,11 @@ section.alt { background: var(--bg-2); }
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
     <div class="nav-links" id="nav-links">
       <a href="#como">Cómo funciona</a>
+      <a href="#funciones">Funciones</a>
       <a href="#nidos">Nidos</a>
-      <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
       <a class="lang-switch" href="./" hreflang="en" lang="en">EN</a>
-      <a class="nav-cta" href="https://wa.me/?text=Hola%20Slavuj" rel="noopener">Empezar gratis</a>
+      <a class="nav-cta" href="mailto:hola@slavuj.app?subject=Slavuj%20beta">Entrar a la beta</a>
     </div>
   </div>
 </nav>
@@ -261,16 +295,16 @@ section.alt { background: var(--bg-2); }
     <div class="container hero-grid">
       <div>
         <h1>Tu agenda por chat.<br>Decilo y Slavuj se acuerda.</h1>
-        <p class="hero-lead">No descargás nada. Agendás a Slavuj en WhatsApp, Viber o Telegram y le hablás como a un amigo: por audio o texto. Anota lo que tenés, te avisa si algo se pisa y te lo recuerda justo a tiempo.</p>
+        <p class="hero-lead">No descargás nada. Slavuj vive en tu chat. Mandale un audio o un mensaje y anota lo que tenés, te avisa si algo se pisa y te lo recuerda a tiempo. Primero Telegram, después Viber y WhatsApp.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/?text=Hola%20Slavuj%2C%20quiero%20empezar" rel="noopener">Empezar gratis</a>
+          <a class="btn btn-primary" href="mailto:hola@slavuj.app?subject=Slavuj%20beta">Entrar a la beta</a>
           <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
         </div>
-        <p class="hero-trust"><strong>Sin app, sin registro, sin tarjeta.</strong> Funciona donde ya estás.</p>
+        <p class="hero-trust"><strong>Beta cerrada. Sin app, sin tarjeta.</strong> Te escribimos cuando sea tu turno.</p>
       </div>
       <div class="hero-media">
         <div class="phone-frame">
-          <img src="images/chat.png" alt="Captura de chat con Slavuj: audio transcrito y lista anotada" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 24px;">
+          <img src="images/chat.webp" alt="Captura de chat con Slavuj: audio transcrito y lista anotada" loading="eager" fetchpriority="high" style="width:100%; height:100%; object-fit:cover; border-radius: 24px;">
         </div>
       </div>
     </div>
@@ -279,10 +313,17 @@ section.alt { background: var(--bg-2); }
   <!-- Channels -->
   <div class="channels">
     <div class="container channels-inner">
-      <span class="channels-label">Funciona en</span>
-      <span class="channel-pill"><span class="channel-dot wa" aria-hidden="true"></span>WhatsApp</span>
-      <span class="channel-pill"><span class="channel-dot vb" aria-hidden="true"></span>Viber</span>
-      <span class="channel-pill"><span class="channel-dot tg" aria-hidden="true"></span>Telegram</span>
+      <span class="channels-label">Beta primero en</span>
+      <span class="channel-pill"><span class="channel-dot tg" aria-hidden="true"></span>Telegram (beta)</span>
+      <span class="channel-pill"><span class="channel-dot vb" aria-hidden="true"></span>Viber (después)</span>
+      <span class="channel-pill"><span class="channel-dot wa" aria-hidden="true"></span>WhatsApp (más adelante)</span>
+    </div>
+  </div>
+
+  <div class="beta-note" id="beta">
+    <div class="container beta-note-inner">
+      <p><strong>Qué incluye la beta.</strong> Captura por audio o texto, confirmación, recordatorios y resumen por la mañana, en Telegram. Nidos, calendario, panel web, Viber y WhatsApp vienen después.</p>
+      <a href="mailto:hola@slavuj.app?subject=Slavuj%20beta">Entrar a la beta</a>
     </div>
   </div>
 
@@ -317,20 +358,20 @@ section.alt { background: var(--bg-2); }
         </div>
         <div class="step">
           <div class="step-num">05</div>
-          <h4>Lo compartís</h4>
-          <p>En un nido, lo que alguien carga le llega a todos. Lo personal sigue siendo tuyo.</p>
+          <h4>Lo compartís después</h4>
+          <p>Los nidos llegan después de la beta: lo que alguien carga le llega a todos, y lo personal sigue siendo tuyo.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Features -->
-  <section class="alt" id="planes">
+  <section class="alt" id="funciones">
     <div class="container">
       <div class="section-head">
         <p class="kicker">Funciones</p>
         <h2>Todo lo que necesitás para no olvidarte de nada.</h2>
-        <p>Slavuj se encarga de acordarse. Vos te encargás de vivir.</p>
+        <p>Slavuj se encarga de acordarse. Vos te encargás de vivir. La beta cubre captura, confirmación, recordatorios y el resumen de la mañana.</p>
       </div>
 
       <div class="feature">
@@ -344,7 +385,7 @@ section.alt { background: var(--bg-2); }
           </ul>
         </div>
         <div class="feature-media">
-          <img src="images/chat.png" alt="Captura de chat: audio transcrito y lista anotada por Slavuj" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+          <img src="images/chat.webp" alt="Captura de chat: audio transcrito y lista anotada por Slavuj" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
         </div>
       </div>
 
@@ -359,14 +400,14 @@ section.alt { background: var(--bg-2); }
           </ul>
         </div>
         <div class="feature-media">
-          <img src="images/reminder.png" alt="Captura de chat: aviso de choque de agenda" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+          <img src="images/reminder.webp" alt="Captura de chat: aviso de choque de agenda" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
         </div>
       </div>
 
       <div class="feature">
         <div class="feature-text">
           <h2>Rutinas y remedios. Sin olvidos.</h2>
-          <p>La pastilla de la noche, los análisis en ayunas, las vacunas de los chicos. Slavuj te avisa y te pide confirmación.</p>
+          <p>La pastilla de la noche, los análisis en ayunas, las vacunas de los chicos. Slavuj te va a avisar y te va a pedir confirmación. Las rutinas recurrentes llegan después de la beta.</p>
           <ul class="feature-list">
             <li>Recordatorios recurrentes diarios o semanales</li>
             <li>Confirmación con un toque: "Listo" o "En 15 min"</li>
@@ -374,23 +415,23 @@ section.alt { background: var(--bg-2); }
           </ul>
         </div>
         <div class="feature-media">
-          <img src="images/assistant.png" alt="Captura de chat: recordatorio de rutina y medicación" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+          <img src="images/assistant.webp" alt="Captura de chat: recordatorio de rutina y medicación" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
         </div>
       </div>
 
       <div class="feature">
         <div class="feature-text">
           <h2>Tu calendario, conectado.</h2>
-          <p>Google Calendar, Outlook o Apple Calendar. Lo que cargás en Slavuj aparece en tu calendario, y lo que ya tenés agendado aparece en Slavuj. Sin copiar ni pegar, sin duplicar eventos.</p>
+          <p>Primero Google Calendar; Outlook y Apple más adelante. Lo que cargás en Slavuj aparece en tu calendario, y lo que ya tenés agendado aparece en Slavuj. Sin copiar ni pegar, sin duplicar eventos.</p>
           <ul class="feature-list">
-            <li>Sincronización bidireccional con Google Calendar, y pronto Outlook y Apple</li>
+            <li>Sincronización bidireccional con Google Calendar después de la beta</li>
             <li>Los eventos que creás desde el chat se agregan a tu calendario automáticamente</li>
             <li>Lo que ya tenés agendado se importa para detectar choques antes de anotar</li>
-            <li>Una sola vista para toda tu semana: en el chat o en el panel web</li>
+            <li>Una sola vista para toda tu semana: primero en el chat y después en el panel web</li>
           </ul>
         </div>
         <div class="feature-media">
-          <img src="images/panel.png" alt="Panel Mi semana: agenda conectada con tu calendario" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
+          <img src="images/panel.webp" alt="Panel Mi semana: agenda conectada con tu calendario" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
         </div>
       </div>
     </div>
@@ -402,7 +443,7 @@ section.alt { background: var(--bg-2); }
       <div class="section-head">
         <p class="kicker">Nidos</p>
         <h2>Tu agenda, compartida con los tuyos.</h2>
-        <p>Un nido es una agenda en común con tu pareja, tu familia o tus amigos. Cada uno sigue en su chat con Slavuj, y lo que alguien carga le llega a todos.</p>
+        <p>Un nido es una agenda en común con tu pareja, tu familia o tus amigos. Cada uno sigue en su chat con Slavuj, y lo que alguien carga le llega a todos. Los nidos llegan después de la beta.</p>
       </div>
       <div class="nests">
         <div class="nest-card">
@@ -423,7 +464,7 @@ section.alt { background: var(--bg-2); }
       </div>
 
       <div style="margin-top: 40px; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.12);">
-        <img src="images/family.png" alt="Familia conectada por el calendario compartido" loading="lazy" style="width:100%; height:auto; display:block;">
+        <img src="images/family.webp" alt="Familia conectada por el calendario compartido" loading="lazy" style="width:100%; height:auto; display:block;">
       </div>
 
       <div class="feature" style="margin-top: 72px;">
@@ -431,86 +472,11 @@ section.alt { background: var(--bg-2); }
           <h2>Lo tuyo y lo de tus nidos, en un solo lugar.</h2>
           <p>Preguntale qué tenés y te contesta con todo junto, cada cosa con su nido. A las 8 te llega el buen día con lo de hoy, y antes de cada cosa, el aviso.</p>
           <ul class="feature-list">
-            <li>Panel web "Mi semana" con vista día, semana y mes</li>
-            <li>Filtros por nido: todo, solo mío, familia, amigos</li>
-            <li>Listas compartidas: súper, regalos, pendientes</li>
+            <li>Panel web "Mi semana" con vista semanal, después de la beta</li>
           </ul>
         </div>
         <div class="feature-media">
-          <img src="images/panel.png" alt="Panel Mi semana: agenda semanal, pendientes y nidos" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reviews -->
-  <section class="alt">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">Lo que dicen</p>
-        <h2>Esto dicen de Slavuj.</h2>
-        <p>Respuestas reales de gente que empezó a usarlo.</p>
-      </div>
-      <div class="reviews">
-        <div class="review">
-          <p>"Es ideal para personas que tienen muchas cosas en la cabeza. Que llegue un mensaje para recordar algo es un gran alivio."</p>
-          <div class="review-author">
-            <div class="review-avatar" aria-hidden="true">M</div>
-            <div class="review-meta">
-              <strong>Mariana</strong>
-              <span>@Malva1989</span>
-            </div>
-          </div>
-        </div>
-        <div class="review">
-          <p>"Las señoras que supimos tener una memoria gloriosa pero los +45 nos tienen pal cachetazo te estamos muy agradecidas."</p>
-          <div class="review-author">
-            <div class="review-avatar" aria-hidden="true">A</div>
-            <div class="review-meta">
-              <strong>Ameli Garcia</strong>
-              <span>@melitagarciag</span>
-            </div>
-          </div>
-        </div>
-        <div class="review">
-          <p>"Que maravilla esto. No lo conocía."</p>
-          <div class="review-author">
-            <div class="review-avatar" aria-hidden="true">C</div>
-            <div class="review-meta">
-              <strong>cяя</strong>
-              <span>@Carlii91</span>
-            </div>
-          </div>
-        </div>
-        <div class="review">
-          <p>"Hasta ahora, un caño."</p>
-          <div class="review-author">
-            <div class="review-avatar" aria-hidden="true">L</div>
-            <div class="review-meta">
-              <strong>Luis</strong>
-              <span>@Luiskelly71</span>
-            </div>
-          </div>
-        </div>
-        <div class="review">
-          <p>"Ya lo estoy probando, me copa."</p>
-          <div class="review-author">
-            <div class="review-avatar" aria-hidden="true">J</div>
-            <div class="review-meta">
-              <strong>h julie</strong>
-              <span>@petitejuliee</span>
-            </div>
-          </div>
-        </div>
-        <div class="review">
-          <p>"Celebro estas apps, facilitan la vida."</p>
-          <div class="review-author">
-            <div class="review-avatar" aria-hidden="true">G</div>
-            <div class="review-meta">
-              <strong>Gordo Grog</strong>
-              <span>@GordoGrog</span>
-            </div>
-          </div>
+          <img src="images/panel.webp" alt="Panel Mi semana: agenda semanal, pendientes y nidos" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius: 20px;">
         </div>
       </div>
     </div>
@@ -526,15 +492,15 @@ section.alt { background: var(--bg-2); }
       <div class="faq">
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿Qué es Slavuj?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Slavuj es un asistente personal que funciona dentro de WhatsApp, Viber y Telegram. Le mandás mensajes de texto, audios, fotos o PDFs y Slavuj anota eventos, tareas, recordatorios, listas y datos que le pidas recordar. Te avisa si algo se superpone y te manda recordatorios y resúmenes.</p></div>
+          <div class="faq-a"><p>Slavuj es un asistente personal que por ahora funciona dentro de Telegram; Viber y WhatsApp llegan después de la beta. Le mandás textos, audios, fotos o PDFs y anota eventos, tareas, recordatorios, listas y datos que le pidas recordar. Te avisa si algo se superpone y te manda recordatorios y resúmenes.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿Tengo que descargar una app?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>No. Slavuj es un contacto más en tu chat. No bajás nada ni creás una cuenta: le escribís y listo. Si querés, podés instalar un acceso directo en tu celular para recibir notificaciones, pero no es obligatorio.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">¿Funciona en WhatsApp, Viber y Telegram?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Sí. Slavuj está disponible en los tres canales. Usás el que ya tenés instalado. En los Balcanes, Viber es el canal principal; en el resto de Europa, WhatsApp.</p></div>
+          <button class="faq-q" aria-expanded="false">¿En qué canales funciona?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>La beta va a correr primero en Telegram. Viber y WhatsApp llegan después; la idea es estar en el chat que ya usás. En los Balcanes suele ser Viber, en el resto de Europa WhatsApp.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿Slavuj da consejos médicos?<span class="plus" aria-hidden="true">+</span></button>
@@ -542,35 +508,37 @@ section.alt { background: var(--bg-2); }
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿Es gratis?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Sí, hay un plan gratis que no vence. En el plan pago, Slavuj+, recibís todo por el chat que elijas, con avisos y rutinas sin tope. Podés cancelar cuando quieras.</p></div>
+          <div class="faq-a"><p>La beta va a ser gratis. Los planes pagos llegan después de la beta; vamos a publicar el precio antes de cobrarle a nadie. Podés irte cuando quieras.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿Puedo compartir mi agenda con mi familia?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Sí. Con los nidos podés compartir agenda con tu pareja, tu familia o tus amigos. Lo que alguien carga en el nido le llega a todos. Lo que no ponés en un nido sigue siendo solo tuyo.</p></div>
+          <div class="faq-a"><p>Los nidos llegan después de la beta. Van a permitir compartir agenda con tu pareja, tu familia o tus amigos. Lo que alguien carga en el nido le llega a todos. Lo que no ponés en un nido sigue siendo solo tuyo.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿Cómo borro mis datos?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Escribile a Slavuj "borrá mi cuenta". Te explica qué se borra y te pide que lo confirmes. Una vez confirmado, se borra todo.</p></div>
+          <div class="faq-a"><p>En la beta, escribile a Slavuj "borrá mi cuenta". Te explica qué se borra y te pide que lo confirmes. Una vez confirmado, se borra todo.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">¿En qué idiomas funciona?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Slavuj funciona en español, inglés, serbio, búlgaro y griego, entre otros. El tono es cercano y natural, como hablar con un amigo.</p></div>
+          <div class="faq-a"><p>En la beta, inglés y serbio. Español, búlgaro y griego llegan después. El tono es cercano y natural, como hablar con un amigo.</p></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Final CTA -->
-  <section style="position: relative; background-image: url('images/cta-bg.png'); background-size: cover; background-position: center; padding: 96px 24px; text-align: center;">
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.3) 100%);"></div>
-    <div style="position: relative; z-index: 1; max-width: 640px; margin: 0 auto;">
-      <img src="images/mascot.png" alt="Mascota Slavuj" loading="lazy" style="width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover;">
-      <h2 style="margin-bottom: 12px;">Sacátelo de la cabeza.</h2>
-      <p style="color: var(--text-muted); max-width: 52ch; margin: 0 auto 24px; font-size: 1.08rem;">Mandale "hola" a Slavuj y contale lo primero que no te querés olvidar.</p>
+  <section class="final-band" id="join">
+    <img class="final-band-bg" src="images/cta-bg.webp" alt="" loading="lazy">
+    <div class="final-band-overlay"></div>
+    <div class="final-band-inner">
+      <img src="images/mascot.webp" alt="Mascota Slavuj" width="96" height="96" loading="lazy" style="margin: 0 auto 16px; border-radius: 50%; object-fit: cover;">
+      <h2>Sacátelo de la cabeza.</h2>
+      <p>La beta abre primero en Telegram. Escribinos y te avisamos cuando sea tu turno.</p>
       <div class="hero-actions" style="justify-content:center;">
-        <a class="btn btn-primary" href="https://wa.me/?text=Hola%20Slavuj%2C%20quiero%20empezar" rel="noopener">Empezar en WhatsApp</a>
-        <a class="btn btn-ghost" href="https://t.me/" rel="noopener">Probar en Telegram</a>
+        <a class="btn btn-primary" href="mailto:hola@slavuj.app?subject=Slavuj%20beta">Entrar a la beta</a>
+        <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
       </div>
+      <p class="beta-privacy">Solo usamos tu email para responderte sobre la beta. Pedinos que lo borremos cuando quieras.</p>
     </div>
   </section>
 </main>
@@ -581,31 +549,30 @@ section.alt { background: var(--bg-2); }
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span>Slavuj</span></a>
-        <p>Tu agenda por chat. Le hablás, ordena tu semana y te avisa a tiempo.</p>
+        <p>Tu agenda por chat. Le hablás, ordena tu semana y te avisa a tiempo. Beta cerrada en Telegram.</p>
       </div>
       <div>
         <h4>Producto</h4>
         <ul>
           <li><a href="#como">Cómo funciona</a></li>
+          <li><a href="#funciones">Funciones</a></li>
           <li><a href="#nidos">Nidos</a></li>
-          <li><a href="#planes">Planes</a></li>
-          <li><a href="/panel/">Mi semana</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
         </ul>
       </div>
       <div>
-        <h4>Confianza</h4>
+        <h4>Beta</h4>
         <ul>
-          <li><a href="/terminos/">Términos y condiciones</a></li>
-          <li><a href="/privacidad/">Política de privacidad</a></li>
-          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="#beta">Qué incluye la beta</a></li>
+          <li><a href="mailto:hola@slavuj.app?subject=Slavuj%20beta">Entrar a la beta</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
         </ul>
       </div>
       <div>
         <h4>Contacto</h4>
         <ul>
-          <li><a href="https://wa.me/?text=Hola%20Slavuj" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:hola@slavuj.app">hola@slavuj.app</a></li>
-          <li><a href="/reportar/">Reportar un error</a></li>
+          <li><a href="mailto:hola@slavuj.app?subject=Slavuj%20error">Reportar un error</a></li>
         </ul>
       </div>
     </div>
